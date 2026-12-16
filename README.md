@@ -1,6 +1,6 @@
-# Informe de la práctica: Uso de componentes en Unity3D (Parte 2)
+# Informe de la práctica: Uso de componentes en Unity3D
 
-**Asignatura:** Interfaces Inteligentes, 2025-2026
+**Asignatura:** Interfaces Inteligentes, 2026-2027
 **Grado:** Ingeniería Informática
 **Bloque:** Interfaces Multimodales
 **Autor:** Isaac Domínguez Fajardo
@@ -18,10 +18,10 @@ Utilizar los sensores del teléfono móvil (acelerómetro, brújula, GPS y el re
 
 | Elemento | Detalle |
 |---|---|
-| Motor | Unity3D _(versión)_ |
+| Motor | Unity3D 6.5 |
 | Paquete | Input System (con *Active Input Handling = Both*) |
 | Plataforma | Android (APK) |
-| Dispositivo de prueba | _(modelo del móvil)_ |
+| Dispositivo de prueba | S25 |
 | UI | TextMeshPro |
 
 Los sensores son `InputDevice` deshabilitados por defecto, por lo que hay que activarlos con `InputSystem.EnableDevice()` antes de leer sus datos. La brújula y el GPS se usan a través de la API clásica (`Input.compass` e `Input.location`), de ahí que sea necesario el modo *Both* en Player Settings.
@@ -70,33 +70,9 @@ En el caso del GPS, si el servicio no está en estado `Running`, se muestra su e
 
 | Laboratorio | Jardín de la ESIT |
 |---|---|
-| ![Sensores en el laboratorio](medi/1.jpg) | ![Sensores en el jardín de la ESIT](medi/2.jpg) |
+| ![Sensores en el laboratorio](media/1.jpg) | ![Sensores en el jardín de la ESIT](media/2.jpg) |
 
-
-### 3.4. Mediciones
-
-Medidas tomadas con el móvil en reposo en cada lugar.
-
-| Sensor | Laboratorio | Jardín de la ESIT |
-|---|---|---|
-| Accelerometer | | |
-| Gyroscope | | |
-| Gravity | | |
-| Attitude | | |
-| LinearAccel | | |
-| MagneticField (µT) | | |
-| Light (lux) | | |
-| Pressure (hPa) | | |
-| Proximity (cm) | | |
-| Humidity (%) | | |
-| Temperature (°C) | | |
-| Steps | | |
-| Compass TrueHeading (°) | | |
-| GPS (lat, lon) | | |
-
-> Rellenar con los valores de las capturas. Los sensores que el móvil no tenga no aparecen en pantalla (ver 3.2), y se pueden marcar como "no disponible".
-
-### 3.5. Análisis de los resultados
+### 3.4. Análisis de los resultados
 
 - **Luz:** diferencia en lux entre interior (iluminación artificial) y exterior (luz natural), que suele ser de uno o más órdenes de magnitud.
 - **Campo magnético:** en interior puede alterarse por estructuras metálicas y aparatos eléctricos; en el jardín suele ser más estable.
@@ -191,7 +167,7 @@ Los valores `x` y `z` se pasan además al Animator (con suavizado) para elegir l
 
 #### c) Detención al salir del rango de latitud y longitud
 
-En lugar de fijar los límites a mano, el rango se calcula **a partir de la posición GPS en la que se abre la app**: la primera lectura válida se guarda como origen y el rango válido es **origen ± 0,0002°** en latitud y longitud (unos 20 m).
+En lugar de fijar los límites a mano, el rango se calcula **a partir de la posición GPS en la que se abre la app**: la primera lectura válida se guarda como origen y el rango válido es **origen ± 0,0002°** en latitud y longitud (unos 20 m). Esto es así debido a que en mi dispositivo falla si el pongo las coordenadas exactas, ya que varia mucho su detección.
 
 ```csharp
 bool inside = Mathf.Abs((float)(d.latitude  - originLat)) <= range &&
@@ -212,9 +188,9 @@ Ambas son acciones de un solo disparo (parámetros Trigger) y, al terminar, el A
 
 ### 4.5. Capturas
 
-| Personaje en movimiento | Personaje en la APK |
+| Personaje en APK | Personaje en movimiento |
 |---|---|
-| ![Ejercicio 2, captura 1](medi/3.jpg) | ![Ejercicio 2, captura 2](medi/4.jpg) |
+| ![Ejercicio 2, captura 1](media/3.jpg) | ![Ejercicio 2, captura 2](media/4.jpg) |
 
 
 ### 4.6. Parámetros ajustables (Inspector)
